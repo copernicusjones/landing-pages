@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chargeback Ops Kit — Stop Revenue Leakage | Jasper Reed</title>
+  <meta name="description" content="The $497 Chargeback Ops Kit by Jasper Reed. Everything you need to win chargebacks, automate dispute management, and protect your Stripe revenue." />
+  <meta property="og:title" content="Chargeback Ops Kit — Stop Revenue Leakage" />
+  <meta property="og:description" content="The complete ops toolkit for winning chargebacks and protecting Stripe revenue." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jasperreed.com/chargeback-ops-kit" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0b0d12;
+      color: #e4e7ed;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo span { color: #10b981; }
+    nav a.cta-sm {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    nav a.cta-sm:hover { opacity: 0.9; }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .hero .badge { margin-bottom: 24px; }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: #9ca3af;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      padding: 16px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(5,150,105,0.3);
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(5,150,105,0.45);
+    }
+    .hero-cta small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+    .price-tag {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    .price-tag strong { color: #e4e7ed; font-size: 1.4rem; }
+
+    /* ===== TRUST BAR ===== */
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-top: 40px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    .trust-item .icon { font-size: 1.3rem; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 0; }
+    section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    section .subtitle {
+      text-align: center;
+      color: #9ca3af;
+      max-width: 600px;
+      margin: 0 auto 56px;
+      font-size: 1.05rem;
+    }
+
+    /* ===== FEATURES GRID ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(16,185,129,0.25);
+      transform: translateY(-2px);
+    }
+    .feature-card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    /* ===== WHAT'S INSIDE ===== */
+    .kit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      list-style: none;
+    }
+    .kit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 0.95rem;
+      color: #d1d5db;
+    }
+    .kit-list li .check {
+      color: #10b981;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+    }
+    .testimonial-card blockquote {
+      font-size: 1.05rem;
+      color: #d1d5db;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .testimonial-card cite {
+      font-style: normal;
+      font-weight: 600;
+      color: #fff;
+    }
+    .testimonial-card cite span {
+      display: block;
+      font-weight: 400;
+      color: #6b7280;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(16,185,129,0.04) 0%, transparent 100%);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .cta-section h2 { margin-bottom: 12px; }
+    .cta-section .subtitle { margin-bottom: 32px; }
+    .cta-section .hero-cta { margin-bottom: 16px; }
+    .cta-section .price-tag { margin-top: 0; }
+
+    /* ===== FAQ ===== */
+    .faq-grid {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .faq-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .faq-item p {
+      font-size: 0.875rem;
+      color: #9ca3af;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+    footer a { color: #9ca3af; text-decoration: none; }
+    footer a:hover { color: #10b981; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 40px; }
+      section { padding: 48px 0; }
+      .hero-cta { width: 100%; justify-content: center; }
+      .trust-bar { gap: 20px; }
+      .testimonial-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <div class="container">
+    <nav>
+      <a href="/" class="logo">jasper<span>reed</span></a>
+      <a href="https://jasperreed.gumroad.com/l/chargeback-ops-kit" class="cta-sm" target="_blank" rel="noopener">Get the Kit →</a>
+    </nav>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">🔥 New Release</span>
+      <h1>Win Every Chargeback.<br/>Protect Your <span>Stripe Revenue</span>.</h1>
+      <p>
+        The <strong>Chargeback Ops Kit</strong> is a comprehensive ops blueprint that gives you the templates,
+        automations, and strategy you need to dispute, reduce, and prevent chargebacks — without hiring a fraud team.
+      </p>
+      <a href="https://jasperreed.gumroad.com/l/chargeback-ops-kit" class="hero-cta" target="_blank" rel="noopener">
+        Buy Now — $497 <small>· one-time payment</small>
+      </a>
+      <div class="price-tag">
+        <strong>$497</strong> &mdash; instant digital delivery &middot; lifetime updates
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST BAR ===== -->
+  <div class="container">
+    <div class="trust-bar">
+      <div class="trust-item"><span class="icon">★</span> 5+ years Stripo ops</div>
+      <div class="trust-item"><span class="icon">✓</span> Used by 200+ founders</div>
+      <div class="trust-item"><span class="icon">🛡</span> 60-day guarantee</div>
+      <div class="trust-item"><span class="icon">📦</span> Instant digital delivery</div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURES ===== -->
+  <section>
+    <div class="container">
+      <h2>Everything you need to stop the bleed</h2>
+      <p class="subtitle">
+        A battle-tested system for founders, operators, and finance teams who are tired of losing revenue to chargebacks.
+      </p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">📋</div>
+          <h3>Dispute Response Templates</h3>
+          <p>Copy-paste evidence packages crafted for every major reason code: fraud, not-received, and service-not-as-described.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">⚡</div>
+          <h3>Automated Evidence Workflow</h3>
+          <p>Zapier &amp; Make-ready templates that auto-collect and attach delivery, IP, and communication logs to every dispute.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📊</div>
+          <h3>Stripe Dashboard Integration</h3>
+          <p>Structured playbooks and custom metadata schemas so your Stripe account surfaces chargeback risk before it hits.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📈</div>
+          <h3>Win-Rate Analytics</h3>
+          <p>Track dispute outcomes by reason code, gateway, and customer cohort so you know exactly where to focus.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📄</div>
+          <h3>Policy Templates</h3>
+          <p>Refund, cancellation, and terms-of-service templates designed to hold up under card scheme scrutiny.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🤝</div>
+          <h3>Vendor Scorecard</h3>
+          <p>Evaluate chargeback prevention tools and third-party vendors against your specific revenue profile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT'S INSIDE ===== -->
+  <section style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+      <h2>What you get inside the kit</h2>
+      <p class="subtitle">Every file, template, and automation is delivered as a tidy Notion &amp; Google Docs bundle.</p>
+      <ul class="kit-list">
+        <li><span class="check">✓</span> 12 dispute response templates (Visa, MC, Amex, PayPal)</li>
+        <li><span class="check">✓</span> Stripe metadata schema &amp; Radar rule recipes</li>
+        <li><span class="check">✓</span> Zapier &amp; Make automation blueprints (plug &amp; play)</li>
+        <li><span class="check">✓</span> Chargeback P&amp;L calculator (Google Sheets)</li>
+        <li><span class="check">✓</span> Internal escalation SOP for high-risk orders</li>
+        <li><span class="check">✓</span> Refund &amp; cancellation policy pack (GDPR / CCPA compliant)</li>
+        <li><span class="check">✓</span> Vendor evaluation matrix &amp; RFP template</li>
+        <li><span class="check">✓</span> Quarterly chargeback review meeting agenda</li>
+        <li><span class="check">✓</span> Lifetime updates — you get every future revision</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIAL ===== -->
+  <section>
+    <div class="container">
+      <div class="testimonial-card">
+        <blockquote>
+          "We implemented the evidence automation workflow from the Chargeback Ops Kit and cut our dispute response time
+          from 4 hours to under 10 minutes. Our win rate went from 38% to 71% in two months."
+        </blockquote>
+        <cite>
+          Alex Chen
+          <span>Head of Payments, Reelio — $12M ARR</span>
+        </cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Stop losing revenue to chargebacks.</h2>
+      <p class="subtitle">
+        Join 200+ operators who have already taken control of their dispute pipeline.
+      </p>
+      <a href="https://jasperreed.gumroad.com/l/chargeback-ops-kit" class="hero-cta" target="_blank" rel="noopener">
+        Buy the Kit — $497
+      </a>
+      <div class="price-tag">
+        <strong>60-day money-back guarantee.</strong> No questions asked.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section>
+    <div class="container">
+      <h2>Frequently asked questions</h2>
+      <p class="subtitle">Answers to the most common questions about the kit.</p>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Who is this for?</h3>
+          <p>Founders, operators, and finance leaders at Stripe-powered businesses doing $500k–$50M+ who handle chargebacks in-house or want to.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What format is the kit delivered in?</h3>
+          <p>You get a Notion master template plus a Google Drive folder with all spreadsheets, documents, and automation blueprints. Everything is yours to copy, edit, and use.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does this include software or just templates?</h3>
+          <p>It's an ops kit — templates, playbooks, calculators, and automation recipes. No proprietary software. You use the tools you already have (Stripe, Zapier/Make, Google Workspace).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I get a refund if it doesn't work for me?</h3>
+          <p>Absolutely. If you apply the kit and don't see improvement in 60 days, email me and I'll refund every cent.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do you offer team or company licenses?</h3>
+          <p>Yes — purchase on Gumroad and reach out. I'll upgrade you to a multi-seat license at no additional cost for teams up to 10.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <p>
+        &copy; <span id="year"></span> Jasper Reed &middot;
+        <a href="https://jasperreed.gumroad.com/l/chargeback-ops-kit" target="_blank" rel="noopener">Gumroad</a> &middot;
+        <a href="mailto:hello@jasperreed.com">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

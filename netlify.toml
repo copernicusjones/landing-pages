@@ -1,0 +1,93 @@
+# ============================================================
+# Netlify deployment configuration — Landing Pages Bundle
+# ============================================================
+
+[build]
+  publish = "."
+
+# -----------------------------------------------------------
+# Redirects
+# -----------------------------------------------------------
+
+# SPA-style fallback: any unmatched route goes to chargeback-ops-kit
+[[redirects]]
+  from = "/"
+  to = "/chargeback-ops-kit/"
+  status = 200
+
+# AI Agent Services
+[[redirects]]
+  from = "/ai-agent-services"
+  to = "/ai-agent-services/"
+  status = 200
+
+[[redirects]]
+  from = "/ai*"
+  to = "/ai-agent-services/"
+  status = 200
+
+# Chargeback Ops Kit aliases
+[[redirects]]
+  from = "/chargeback-ops-kit"
+  to = "/chargeback-ops-kit/"
+  status = 200
+
+[[redirects]]
+  from = "/chargeback*"
+  to = "/chargeback-ops-kit/"
+  status = 200
+
+[[redirects]]
+  from = "/cok*"
+  to = "/chargeback-ops-kit/"
+  status = 200
+
+# Gumroad / purchase redirects
+[[redirects]]
+  from = "/buy"
+  to = "https://jasperreed.gumroad.com/l/chargeback-ops-kit"
+  status = 302
+
+[[redirects]]
+  from = "/buy/chargeback-ops-kit"
+  to = "https://jasperreed.gumroad.com/l/chargeback-ops-kit"
+  status = 302
+
+[[redirects]]
+  from = "/purchase*"
+  to = "https://jasperreed.gumroad.com/l/chargeback-ops-kit"
+  status = 302
+
+# Contact
+[[redirects]]
+  from = "/contact"
+  to = "mailto:hello@jasperreed.com"
+  status = 302
+
+# -----------------------------------------------------------
+# Headers
+# -----------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/chargeback-ops-kit/*"
+  [headers.values]
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
+  for = "/ai-agent-services/*"
+  [headers.values]
+    X-Robots-Tag = "index, follow"
+
+# -----------------------------------------------------------
+# Image optimization
+# -----------------------------------------------------------
+
+[images]
+  optimize = true
