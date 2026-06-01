@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise-Grade Security for AI Development Infrastructure | Jasper Reed</title>
+  <meta name="description" content="A practical guide to enterprise-grade security for AI development infrastructure: SOC2 and GDPR alignment, audit trails, privacy by design, and a compliance checklist teams can actually use." />
+  <meta property="og:title" content="Enterprise-Grade Security for AI Development Infrastructure" />
+  <meta property="og:description" content="Learn how to build secure, auditable AI development workflows with privacy-by-design controls and compliance-ready operations." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #090b10;
+      color: #e5e7eb;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge::before { content: '●'; font-size: 0.55rem; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .logo {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: #2dd4bf; }
+    .cta-sm {
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .cta-sm:hover { opacity: .92; transform: translateY(-1px); }
+
+    .hero {
+      text-align: center;
+      padding: 88px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -20% auto auto 50%;
+      width: 920px;
+      height: 920px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(45,212,191,0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero .badge { margin-bottom: 24px; }
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.08;
+      font-weight: 800;
+      color: #fff;
+      max-width: 980px;
+      margin: 0 auto 20px;
+      letter-spacing: -0.04em;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #2dd4bf, #a7f3d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 790px;
+      margin: 0 auto 32px;
+      color: #9ca3af;
+      font-size: 1.08rem;
+    }
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #04111a;
+      background: linear-gradient(135deg, #a7f3d0 0%, #2dd4bf 100%);
+      padding: 15px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      box-shadow: 0 16px 34px rgba(45,212,191,0.18);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(45,212,191,0.24); }
+    .hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: 700;
+      background: rgba(255,255,255,0.02);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .hero-secondary:hover { transform: translateY(-1px); border-color: rgba(45,212,191,0.4); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 44px 0 0;
+      position: relative;
+      z-index: 1;
+    }
+    .stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: left;
+      backdrop-filter: blur(12px);
+    }
+    .stat strong {
+      display: block;
+      color: #fff;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    .stat span { color: #9ca3af; font-size: 0.94rem; }
+
+    section { padding: 76px 0; }
+    section h2 {
+      text-align: center;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    section .subtitle {
+      max-width: 740px;
+      margin: 0 auto 48px;
+      text-align: center;
+      color: #9ca3af;
+      font-size: 1.02rem;
+    }
+
+    .pillars-grid, .checklist-grid, .governance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(45,212,191,0.25); }
+    .card .icon { font-size: 1.7rem; margin-bottom: 16px; }
+    .card h3 { color: #fff; font-size: 1.08rem; margin-bottom: 10px; }
+    .card p { color: #9ca3af; font-size: 0.95rem; }
+    .card ul { margin-top: 14px; padding-left: 18px; color: #d1d5db; }
+    .card li + li { margin-top: 8px; }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .flow {
+      background: linear-gradient(180deg, rgba(45,212,191,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .flow h3 { color: #fff; font-size: 1.08rem; margin-bottom: 16px; }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .flow-step:first-of-type { border-top: 0; padding-top: 0; }
+    .flow-step:last-of-type { padding-bottom: 0; }
+    .num {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(45,212,191,0.12);
+      color: #a7f3d0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .flow-step strong { display: block; color: #fff; margin-bottom: 4px; }
+    .flow-step p { color: #9ca3af; font-size: 0.94rem; }
+
+    .diagram {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .diagram h3 { color: #fff; font-size: 1.08rem; margin-bottom: 18px; }
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .node {
+      min-height: 92px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: #e5e7eb;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+    .node.primary {
+      background: linear-gradient(135deg, rgba(45,212,191,0.18), rgba(15,118,110,0.18));
+      border-color: rgba(45,212,191,0.3);
+      color: #fff;
+    }
+    .diagram-arrow {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+      color: #6ee7d8;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .diagram-note {
+      color: #9ca3af;
+      font-size: 0.94rem;
+      margin-top: 16px;
+    }
+
+    .code-panel {
+      background: #05070b;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 24px;
+      overflow: auto;
+    }
+    .code-panel pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #d1fae5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .code-caption {
+      margin-top: 12px;
+      color: #9ca3af;
+      font-size: 0.92rem;
+    }
+
+    .checklist-grid .card ul { list-style: none; padding-left: 0; }
+    .checklist-grid .card li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+    .checklist-grid .card li + li { margin-top: 10px; }
+    .checklist-grid .tick {
+      color: #2dd4bf;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .maintenance {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .maintenance .card ol {
+      margin-top: 14px;
+      padding-left: 18px;
+      color: #d1d5db;
+    }
+    .maintenance .card li + li { margin-top: 8px; }
+
+    .cta-band {
+      padding: 74px 0 96px;
+    }
+    .cta-shell {
+      background: linear-gradient(135deg, rgba(45,212,191,0.12), rgba(255,255,255,0.03));
+      border: 1px solid rgba(45,212,191,0.2);
+      border-radius: 24px;
+      padding: 38px;
+      text-align: center;
+    }
+    .cta-shell h2 { margin-bottom: 14px; }
+    .cta-shell p { max-width: 760px; margin: 0 auto 26px; color: #9ca3af; }
+    .cta-shell .hero-actions { margin-top: 8px; }
+
+    footer {
+      padding: 24px 0 48px;
+      color: #6b7280;
+      font-size: 0.9rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    @media (max-width: 920px) {
+      .architecture { grid-template-columns: 1fr; }
+      .diagram-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { gap: 14px; flex-direction: column; align-items: flex-start; }
+      .hero { padding-top: 72px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-cta, .hero-secondary { width: 100%; }
+      .card, .flow, .diagram, .cta-shell { padding: 22px; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#top">Jasper<span>Reed</span></a>
+      <a class="cta-sm" href="#checklist">Compliance checklist</a>
+    </nav>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <span class="badge">Issue #160 · Security Architecture</span>
+      <h1>Enterprise-Grade Security for <span>AI Development Infrastructure</span></h1>
+      <p>
+        Security for AI teams is no longer a bolt-on concern. It has to be designed into the workspace,
+        enforced through policy, and proven through logs, retention rules, and repeatable controls.
+        This article lays out a practical path to SOC2 and GDPR-ready operations without slowing developers down.
+      </p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#pillars">See the security pillars</a>
+        <a class="hero-secondary" href="#architecture">View the reference architecture</a>
+      </div>
+
+      <div class="stats" aria-label="Security summary metrics">
+        <div class="stat"><strong>Isolated by default</strong><span>Each environment should reduce blast radius with scoped access, secrets separation, and short-lived workspaces.</span></div>
+        <div class="stat"><strong>Auditable end-to-end</strong><span>Every meaningful action should leave a searchable trail for security teams, auditors, and incident response.</span></div>
+        <div class="stat"><strong>Privacy by design</strong><span>Minimize data exposure, keep sensitive inputs out of shared surfaces, and codify retention controls.</span></div>
+        <div class="stat"><strong>Developer-friendly</strong><span>Strong security should feel native to the workflow, not like a blocker that engineers route around.</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="pillars">
+      <div class="container">
+        <h2>The Four Pillars of Enterprise AI Security</h2>
+        <p class="subtitle">
+          If your AI development platform can answer these four questions, you are close to a security posture
+          that compliance teams can trust and developers can actually use.
+        </p>
+        <div class="pillars-grid">
+          <article class="card">
+            <div class="icon">🔐</div>
+            <h3>Identity and access control</h3>
+            <p>Lock down who can create, inspect, or export workspaces, and make privileged actions explicit rather than implicit.</p>
+            <ul>
+              <li>Single sign-on and role-based access</li>
+              <li>Least-privilege permissions per project</li>
+              <li>Human approval paths for sensitive operations</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🧱</div>
+            <h3>Workspace isolation</h3>
+            <p>Keep AI coding sessions and model runs inside isolated environments so one task cannot contaminate the next.</p>
+            <ul>
+              <li>Ephemeral workspaces for temporary work</li>
+              <li>Scoped networks and service access</li>
+              <li>Controlled image and dependency sources</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">📋</div>
+            <h3>Auditability and evidence</h3>
+            <p>Security is only as good as the evidence you can produce when an auditor, customer, or incident reviewer asks for it.</p>
+            <ul>
+              <li>Action logs with timestamps and actors</li>
+              <li>Traceable change history for workspaces</li>
+              <li>Exportable evidence for compliance reviews</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🌱</div>
+            <h3>Privacy by design</h3>
+            <p>Reduce data sprawl before it starts by keeping sensitive inputs scoped, encrypted, and retained only when needed.</p>
+            <ul>
+              <li>Minimized data collection</li>
+              <li>Retention and deletion policies</li>
+              <li>Data classification for regulated content</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2>Reference Architecture for a Secure AI Workspace</h2>
+        <p class="subtitle">
+          The architecture below shows the control points that matter most: identity, workspace isolation,
+          observability, and policy-driven approvals.
+        </p>
+        <div class="architecture">
+          <div class="flow">
+            <h3>Operational flow</h3>
+            <div class="flow-step">
+              <div class="num">1</div>
+              <div><strong>Authenticate the user</strong><p>SSO establishes identity, then role and project policy decide what the user can create or access.</p></div>
+            </div>
+            <div class="flow-step">
+              <div class="num">2</div>
+              <div><strong>Provision an isolated workspace</strong><p>Spin up a short-lived environment with controlled dependencies, environment variables, and restricted network reach.</p></div>
+            </div>
+            <div class="flow-step">
+              <div class="num">3</div>
+              <div><strong>Route all sensitive actions through policy</strong><p>Secrets, exports, model access, and data transfers should require explicit policy checks or approval gates.</p></div>
+            </div>
+            <div class="flow-step">
+              <div class="num">4</div>
+              <div><strong>Capture evidence automatically</strong><p>Audit logs, retention records, and change history should be generated as the work happens, not reconstructed later.</p></div>
+            </div>
+          </div>
+          <div class="diagram">
+            <h3>Data and control flow</h3>
+            <div class="diagram-grid">
+              <div class="node">Identity provider<br/>SSO / MFA</div>
+              <div class="node primary">AI workspace<br/>Isolated runtime</div>
+              <div class="node">Policy engine<br/>Approvals / rules</div>
+            </div>
+            <div class="diagram-arrow">
+              <div>↓ access token</div>
+              <div>↓ enforcement + logging</div>
+            </div>
+            <div class="diagram-grid">
+              <div class="node">Secrets vault<br/>Scoped credentials</div>
+              <div class="node primary">Telemetry + audit trail<br/>Immutable events</div>
+              <div class="node">Retention store<br/>Evidence and exports</div>
+            </div>
+            <p class="diagram-note">
+              The goal is simple: identity determines access, policy determines what is allowed, and the audit trail
+              proves what actually happened.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>How to Map Security to SOC2 and GDPR</h2>
+        <p class="subtitle">
+          You do not get compliance by buying a checklist. You get it by designing recurring evidence into the workflow.
+        </p>
+        <div class="governance-grid">
+          <article class="card">
+            <div class="icon">🛡️</div>
+            <h3>SOC2 control themes</h3>
+            <p>Focus on access management, change management, monitoring, incident response, and vendor governance.</p>
+            <ul>
+              <li>Document who can access which workspace</li>
+              <li>Record approvals for elevated actions</li>
+              <li>Retain logs long enough to investigate incidents</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🇪🇺</div>
+            <h3>GDPR principles</h3>
+            <p>Keep personal data minimized, purpose-bound, and erasable. Treat model prompts and logs as potential data stores.</p>
+            <ul>
+              <li>Limit collection to the smallest useful set</li>
+              <li>Separate production data from experimentation</li>
+              <li>Support deletion and data subject requests</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">📦</div>
+            <h3>Evidence packages</h3>
+            <p>Bundle the artifacts your auditor will ask for: access lists, retention settings, logs, and approval histories.</p>
+            <ul>
+              <li>Exportable audit trail snapshots</li>
+              <li>Policy records and change history</li>
+              <li>Control ownership and review cadence</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="container">
+        <h2>Compliance Checklist for AI Development Teams</h2>
+        <p class="subtitle">
+          Use this list as a launch checklist for a new platform or a gap analysis for an existing one.
+        </p>
+        <div class="checklist-grid">
+          <article class="card">
+            <h3>Access and identity</h3>
+            <ul>
+              <li><span class="tick">✓</span><span>SSO, MFA, and least-privilege permissions are enforced.</span></li>
+              <li><span class="tick">✓</span><span>Admin actions require explicit elevation and are logged.</span></li>
+              <li><span class="tick">✓</span><span>Inactive accounts and stale tokens are removed on a schedule.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Data handling</h3>
+            <ul>
+              <li><span class="tick">✓</span><span>Personal or regulated data is classified before it reaches a workspace.</span></li>
+              <li><span class="tick">✓</span><span>Secrets are stored outside source control and scoped to the right environment.</span></li>
+              <li><span class="tick">✓</span><span>Retention and deletion rules are documented and testable.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Monitoring and response</h3>
+            <ul>
+              <li><span class="tick">✓</span><span>Audit logs include actor, action, target, and timestamp.</span></li>
+              <li><span class="tick">✓</span><span>Security alerts are triaged with a documented incident workflow.</span></li>
+              <li><span class="tick">✓</span><span>Evidence can be exported quickly for customers or auditors.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Policy-as-Code Example</h2>
+        <p class="subtitle">
+          A security posture becomes sustainable when teams can read it, version it, and review it like any other code.
+        </p>
+        <div class="code-panel">
+          <pre><code># Example: secure workspace policy for AI development
+workspace:
+  access:
+    sso_required: true
+    mfa_required: true
+    allowed_roles: [developer, reviewer, security]
+  isolation:
+    ephemeral: true
+    network:
+      outbound: "allowlist-only"
+      inbound: "deny-by-default"
+  secrets:
+    source: vault
+    scoped_to_project: true
+    rotate_on_change: true
+  audit:
+    log_actions: true
+    include_actor: true
+    retain_days: 365
+  privacy:
+    collect_minimum_data: true
+    redact_sensitive_fields: true
+    delete_on_request: true</code></pre>
+        </div>
+        <p class="code-caption">
+          This is intentionally simple: make the policy readable, enforceable, and easy to review in change control.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>How to Keep the Program Safe Over Time</h2>
+        <p class="subtitle">
+          Security control drift is real. The teams that stay compliant treat review, testing, and logging as ongoing operations.
+        </p>
+        <div class="maintenance">
+          <article class="card">
+            <h3>Quarterly review</h3>
+            <ol>
+              <li>Recheck roles, workspace templates, and secrets scopes.</li>
+              <li>Confirm retention rules still match legal and customer requirements.</li>
+              <li>Review failed access attempts and anomaly patterns.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Incident readiness</h3>
+            <ol>
+              <li>Know where logs live and how fast they can be exported.</li>
+              <li>Predefine who can freeze access and rotate credentials.</li>
+              <li>Test the response path before a real event forces the issue.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Developer experience</h3>
+            <ol>
+              <li>Give engineers secure defaults instead of manual hoops.</li>
+              <li>Keep policy feedback visible at the point of action.</li>
+              <li>Prefer repeatable templates over one-off exceptions.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-shell">
+          <span class="badge">Ready for review</span>
+          <h2>Security That Helps AI Teams Ship Faster</h2>
+          <p>
+            Enterprise-grade security is not just about blocking risk. It is about building a platform where developers,
+            compliance, and security leaders can all trust the same operational truth.
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta" href="#top">Back to top</a>
+            <a class="hero-secondary" href="mailto:hello@jasperreed.com">Talk to Jasper</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Jasper Reed · Enterprise security content for AI development infrastructure.
+    </div>
+  </footer>
+</body>
+</html>

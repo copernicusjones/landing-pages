@@ -16,6 +16,7 @@ This folder is ready for static hosting.
 ## Contents
 - `ai-agent-services/index.html`
 - `chargeback-ops-kit/index.html`
+- `enterprise-grade-security/index.html`
 - `netlify.toml`
 
 ## Quick Deploy Options

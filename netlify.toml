@@ -38,6 +38,16 @@
   status = 200
 
 [[redirects]]
+  from = "/enterprise-grade-security"
+  to = "/enterprise-grade-security/"
+  status = 200
+
+[[redirects]]
+  from = "/security*"
+  to = "/enterprise-grade-security/"
+  status = 200
+
+[[redirects]]
   from = "/cok*"
   to = "/chargeback-ops-kit/"
   status = 200
